@@ -49,7 +49,7 @@ Release steps:
 sed -i 's/"version": "0.3.0"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
 # add a CHANGELOG entry
 claude plugin validate . && claude plugin validate plugins/workflow
-git commit -am "workflow 0.4.0: <what>" && git tag v0.4.0 && git push --follow-tags
+git commit -am "workflow 0.4.0: <what>" && git tag -a v0.4.0 -m "v0.4.0" && git push --follow-tags
 ```
 
 To try changes before pushing, run `./install.sh --local`. It points the `skillet` marketplace at this checkout.
