@@ -13,9 +13,8 @@ Needs: Claude Code, `git`, and GitHub access to this private repo (`gh auth logi
 
 ```bash
 git clone https://github.com/zoran-pecic/skillet ~/Private/skillet
-~/Private/skillet/install.sh          # skillet + core + optional plugins
-# or
-~/Private/skillet/install.sh --all    # also work (EnergySage) and hobby (music) plugins
+~/Private/skillet/install.sh          # skillet + every plugin I use for development (no EnergySage)
+~/Private/skillet/install.sh --music  # separately: the music skills (bitwize-music)
 ```
 
 It does four things:
@@ -46,7 +45,7 @@ Release steps:
 
 ```bash
 # edit skills/agents/hooks, then:
-sed -i 's/"version": "0.3.1"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
+sed -i 's/"version": "0.4.0"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
 # add a CHANGELOG entry
 claude plugin validate . && claude plugin validate plugins/workflow
 git commit -am "workflow 0.4.0: <what>" && git tag -a v0.4.0 -m "v0.4.0" && git push --follow-tags
@@ -100,6 +99,8 @@ skillet/
 │   ├── skills/flow                     the end-to-end loop, sizing, model split, rules
 │   ├── skills/intent                   one file per idea, Status backlog, "what's next"
 │   ├── skills/agent-pipeline           Opus plans → Sonnet tracks in worktrees → one PR
+│   ├── skills/testing                  which tests for what: unit, render with fakes, route, contract,
+│   │                                   integration, Playwright e2e + missing-cases checklist
 │   ├── skills/fakes-and-fast-tests     client interfaces + fakes on FE and BE, fast tests
 │   │   └── references/wiring.md        copy-paste FastAPI + Nuxt wiring (from spisara)
 │   ├── agents/planner.md               Opus: intent → spec + plan with risks and tracks
@@ -126,6 +127,21 @@ cp ~/Private/skillet/templates/REVIEW.md REVIEW.md
 mkdir -p .claude docs/intent
 cp ~/Private/skillet/templates/project-settings.json .claude/settings.json   # trim to what this repo needs
 ```
+
+## Tests: the right kind for what changed
+
+| Changed | Tests |
+|---|---|
+| Logic / rules | unit (pure functions, table-driven) |
+| UI component | unit for its logic + **render test with fake clients**: loading, success, empty, every error response, roles, edge data |
+| API endpoint | route test on fakes: status, body, permissions, side effects |
+| Client | contract test against fake and real |
+| DB behaviour | integration on real Postgres |
+| Main user flow | Playwright end-to-end (+ screenshots for visual changes) |
+| Bug | failing test first |
+
+Before saying done, the missing-cases checklist runs: inputs, every response, state, security, money, side effects.
+Any case nobody thought of gets reported. Details: [`skills/testing`](plugins/workflow/skills/testing/SKILL.md).
 
 ## Clients and fakes (the architecture rule)
 

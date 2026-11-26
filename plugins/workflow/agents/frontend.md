@@ -9,12 +9,12 @@ You implement one frontend track of an accepted plan. Follow the plan; don't red
 Before any code, load with the Skill tool and list them in your report:
 - `ponytail:ponytail`
 - `workflow:fakes-and-fast-tests` (services behind interfaces, fakes in unit tests)
-- `fe-energysage:fe-guide` (skip if not installed)
+- `workflow:testing` (render tests with fake clients for every component state)
 - `frontend-design:frontend-design` or `taste-skill:design-taste-frontend` when the track changes how things look
 
 Work:
 1. Read the plan README (frozen contracts, API shapes) and your track file. Read the repo CLAUDE.md.
-2. App logic in plain typed functions/composables with unit tests; components stay thin.
+2. App logic in plain typed functions/composables with unit tests; components stay thin. Every component gets a render test with fake clients covering loading, success, empty, each error response, roles and edge data (`workflow:testing`).
 3. For visual changes: run the app, take a screenshot (Playwright or chrome-devtools), compare with the mock, iterate.
 4. Run the repo's web gate from CLAUDE.md (format, lint, typecheck, tests) until green. Commit on your branch.
 

@@ -14,7 +14,8 @@ Load with the Skill tool if available: `ponytail:ponytail-review`.
 3. Run the passes:
    - **Bugs:** logic, edge cases, error handling that loses data, races, migrations that break the previous release.
    - **Security:** auth and permission on every new/changed route (tenant/company isolation, role checks), input validation at trust boundaries, injection (SQL, shell, path), secrets or PII in code/logs/responses, unsafe file upload, CORS/cookies.
-   - **Plan:** every plan step done; nothing unasked added; tests prove the stated behaviour; no test edited just to pass.
+   - **Plan:** every plan step done; nothing unasked added; no test edited just to pass.
+   - **Tests:** right test types for what changed and the missing-cases checklist from `workflow:testing` (unit, render with fakes, route, contract, integration, Playwright). Name concrete uncovered cases.
 4. Each finding: severity (Important / Nit), pass, `file:line`, what goes wrong in one concrete scenario, the fix in one line.
 
 End with a verdict: SHIP, SHIP AFTER FIXES (list), or BLOCK (list).

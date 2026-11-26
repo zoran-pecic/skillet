@@ -12,7 +12,7 @@ Every stage ends by committing one artifact; the next stage starts by reading it
 | 1 | Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | accept intent | `workflow:intent` skill |
 | 2 | Spec | `docs/superpowers/specs/<date>-<slug>-design.md` | accept spec | `superpowers:brainstorming` or `workflow:planner` |
 | 3 | Plan | `docs/superpowers/plans/<date>-<slug>.md` | accept plan | `workflow:planner`; big work → `workflow:agent-pipeline` |
-| 4 | Build | code + tests on a branch/worktree | — (auto mode) | agents `workflow:backend` / `workflow:frontend`; `workflow:fakes-and-fast-tests` |
+| 4 | Build | code + tests on a branch/worktree | — (auto mode) | agents `workflow:backend` / `workflow:frontend`; `workflow:fakes-and-fast-tests`, `workflow:testing` |
 | 5 | Verify | gate output pasted in chat | — | repo's local gate (CLAUDE.md "Verify"), then `workflow:verifier` |
 | 6 | Review | review findings fixed | — | `workflow:reviewer` (bugs + security + plan, uses `REVIEW.md`) |
 | 7 | PR | PR with deployer checklist | **merge** | `commit-commands:commit-push-pr` |

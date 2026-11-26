@@ -1,72 +1,70 @@
 #!/usr/bin/env bash
-# Install (or update) skillet plus the external plugins from PLUGINS.md.
-#   ./install.sh           core + optional plugins
-#   ./install.sh --all     also work + hobby plugins
-#   ./install.sh --local   use this checkout instead of GitHub (for editing skillet itself)
-# Re-run any time to update: marketplaces are refreshed and installed plugins are updated.
+# Install (or update) skillet plus every outside plugin I use. No EnergySage plugins.
+#   ./install.sh           everything I need for development
+#   ./install.sh --music   only the music skills (bitwize-music)
+#   ./install.sh --local   use this checkout for skillet instead of GitHub (for editing skillet itself)
+# Re-run any time to update: marketplaces are refreshed and every listed plugin is updated.
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 skillet_source="zoran-pecic/skillet"
-all=false
+music=false
 for arg in "$@"; do
   case "$arg" in
-    --all) all=true ;;
+    --music) music=true ;;
     --local) skillet_source="$here" ;;
-    *) echo "unknown option $arg"; exit 2 ;;
+    *) echo "unknown option $arg (use --music or --local)"; exit 2 ;;
   esac
 done
 
-marketplaces=(
-  "$skillet_source"
-  anthropics/claude-plugins-official
-  DietrichGebert/ponytail
-  mattpocock/skills
-  Leonxlnx/taste-skill
-)
-core=(
-  workflow@skillet
-  ponytail@ponytail
-  superpowers@claude-plugins-official
-  mattpocock-skills@mattpocock
-  commit-commands@claude-plugins-official
-  code-review@claude-plugins-official
-  pr-review-toolkit@claude-plugins-official
-  playwright@claude-plugins-official
-  chrome-devtools-mcp@claude-plugins-official
-  frontend-design@claude-plugins-official
-  taste-skill@taste-skill
-  claude-md-management@claude-plugins-official
-  skill-creator@claude-plugins-official
-  typescript-lsp@claude-plugins-official
-  pyright-lsp@claude-plugins-official
-  security-guidance@claude-plugins-official
-)
-optional=(
-  gopls-lsp@claude-plugins-official
-  feature-dev@claude-plugins-official
-  code-simplifier@claude-plugins-official
-  sentry@claude-plugins-official
-  figma@claude-plugins-official
-  claude-code-setup@anthropic-plugin-directory
-  playground@anthropic-plugin-directory
-  google-multi-account@anthropic-plugin-directory
-)
-extra_marketplaces=(EnergySage/claude-code-config bitwize-music-studio/claude-ai-music-skills)
-extra=(
-  be-energysage@es-claude-plugins
-  fe-energysage@es-claude-plugins
-  atlassian@claude-plugins-official
-  slack@claude-plugins-official
-  linear@anthropic-plugin-directory
-  coderabbit@claude-plugins-official
-  pydantic-ai@claude-plugins-official
-  bitwize-music@bitwize-music
-)
-
-plugins=("${core[@]}" "${optional[@]}")
-if $all; then
-  marketplaces+=("${extra_marketplaces[@]}")
-  plugins+=("${extra[@]}")
+if $music; then
+  marketplaces=(bitwize-music-studio/claude-ai-music-skills)
+  plugins=(bitwize-music@bitwize-music)
+else
+  marketplaces=(
+    "$skillet_source"
+    anthropics/claude-plugins-official
+    DietrichGebert/ponytail
+    mattpocock/skills
+    Leonxlnx/taste-skill
+  )
+  plugins=(
+    # workflow
+    workflow@skillet
+    ponytail@ponytail
+    superpowers@claude-plugins-official
+    mattpocock-skills@mattpocock
+    # git, PRs, review
+    commit-commands@claude-plugins-official
+    code-review@claude-plugins-official
+    pr-review-toolkit@claude-plugins-official
+    code-simplifier@claude-plugins-official
+    coderabbit@claude-plugins-official
+    security-guidance@claude-plugins-official
+    # testing and browser
+    playwright@claude-plugins-official
+    chrome-devtools-mcp@claude-plugins-official
+    # frontend and design
+    frontend-design@claude-plugins-official
+    taste-skill@taste-skill
+    figma@claude-plugins-official
+    playground@anthropic-plugin-directory
+    # code intelligence
+    typescript-lsp@claude-plugins-official
+    pyright-lsp@claude-plugins-official
+    gopls-lsp@claude-plugins-official
+    # Claude setup
+    claude-md-management@claude-plugins-official
+    skill-creator@claude-plugins-official
+    claude-code-setup@anthropic-plugin-directory
+    feature-dev@claude-plugins-official
+    pydantic-ai@claude-plugins-official
+    # services
+    sentry@claude-plugins-official
+    google-multi-account@anthropic-plugin-directory
+    slack@claude-plugins-official
+    atlassian@claude-plugins-official
+    linear@anthropic-plugin-directory
+  )
 fi
 
 failed=()
@@ -80,7 +78,9 @@ for p in "${plugins[@]}"; do
   claude plugin update "$p" || failed+=("$p")
 done
 
-[[ -f "$HOME/.claude/CLAUDE.md" ]] || cp "$here/templates/user-CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+if ! $music && [[ ! -f "$HOME/.claude/CLAUDE.md" ]]; then
+  cp "$here/templates/user-CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+fi
 
 if ((${#failed[@]})); then
   printf 'FAILED:\n'; printf '  %s\n' "${failed[@]}"; exit 1

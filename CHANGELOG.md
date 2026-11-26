@@ -3,6 +3,11 @@
 Versions follow `plugins/workflow/.claude-plugin/plugin.json` and git tags (`v0.3.0`).
 Patch = wording/fixes, minor = new skill/agent/hook or changed behaviour, major = breaking change to the flow or file layout.
 
+## 0.4.0 — 2026-11-26
+- New `testing` skill: test types per kind of change (unit, render with fake clients for every UI state, route, contract, integration, Playwright e2e) and a missing-cases checklist. Wired into backend, frontend and reviewer agents.
+- `install.sh`: installs everything by default without EnergySage plugins; music separately with `--music`; `--all` removed.
+- Agents no longer reference EnergySage skills.
+
 ## 0.3.1 — 2026-11-26
 - `install.sh` now always runs `plugin update`, so re-running it really updates installed plugins.
 

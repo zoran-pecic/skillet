@@ -58,6 +58,8 @@ web client (`types.ts` + `memory.ts` + `http.ts` + contract tests) → component
 
 ## Pick the cheapest test layer that can fail
 
+Which tests to write for each kind of change, render tests for UI states, and the missing-cases checklist: `workflow:testing`.
+
 | Layer | For | Speed |
 |---|---|---|
 | Pure function | rules, calculations, transitions, parsers | µs |
