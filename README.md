@@ -45,7 +45,7 @@ Release steps:
 
 ```bash
 # edit skills/agents/hooks, then:
-sed -i 's/"version": "0.4.0"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
+sed -i 's/"version": "0.5.0"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
 # add a CHANGELOG entry
 claude plugin validate . && claude plugin validate plugins/workflow
 git commit -am "workflow 0.4.0: <what>" && git tag -a v0.4.0 -m "v0.4.0" && git push --follow-tags
@@ -68,12 +68,14 @@ Every stage commits one file the next stage reads. I decide at the gates; Claude
 
 | Stage | File | Who |
 |---|---|---|
-| Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | `intent` skill |
-| Spec + plan | `docs/superpowers/specs/…`, `docs/superpowers/plans/…` | `planner` agent (Opus; Fable for hard design) |
+| Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | `intent` skill, then **`/grill-me`** |
+| Spec + plan | specs, plans, **`GLOSSARY.md`, `docs/adr/`** | **`/grill-with-docs`** with you, then `planner` agent (Opus; Fable for hard design) |
 | Build | branch / worktree | `backend`, `frontend` agents (Sonnet) |
 | Verify | gate output | `verifier` agent (Sonnet) |
-| Review | findings fixed | `reviewer` agent (Opus, fresh context) |
+| Review | findings fixed | `reviewer` agent (Opus, fresh context): bugs, security, plan, tests, **ponytail**, **docs** |
 | PR | PR with deployer checklist | `/commit-push-pr` |
+
+**Required throughout:** ponytail in every stage; grilling before anything gets built; docs (glossary, ADRs, intents) committed in the repo with the change. `install.sh` ends by checking that these skills are installed.
 
 Small work skips stages. A typo goes straight to build and PR. A bug starts with a failing test.
 
@@ -85,6 +87,8 @@ Always start Claude **inside the repo** (`cd okno-lab && claude`), so the repo's
 |---|---|
 | "I want X, and also Y" | Two draft intents in `docs/intent/`; you accept them |
 | "show the backlog" | Table of intents with status and priority |
+| `/grill-me` | Numbered questions with recommended answers, round by round, until the intent has no open questions |
+| `/grill-with-docs` | The same grilling for the spec; writes `GLOSSARY.md` terms and `docs/adr/` decisions as they settle |
 | "implement the next intent" | planner → backend/frontend → verifier → reviewer → PR |
 | "plan this with fable" | The planner runs on Fable 5.2 for a hard design |
 | "add Z" while a build is running | Z is parked as a new draft intent, not added to the running plan |
@@ -124,7 +128,7 @@ skillet/
 cd <repo>
 cp ~/Private/skillet/templates/CLAUDE.md CLAUDE.md          # fill it in, keep it short
 cp ~/Private/skillet/templates/REVIEW.md REVIEW.md
-mkdir -p .claude docs/intent
+mkdir -p .claude docs/intent docs/adr          # GLOSSARY.md gets created by /grill-with-docs
 cp ~/Private/skillet/templates/project-settings.json .claude/settings.json   # trim to what this repo needs
 ```
 

@@ -9,12 +9,12 @@ Every stage ends by committing one artifact; the next stage starts by reading it
 
 | # | Stage | Artifact (committed) | Gate (user) | How |
 |---|---|---|---|---|
-| 1 | Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | accept intent | `workflow:intent` skill |
-| 2 | Spec | `docs/superpowers/specs/<date>-<slug>-design.md` | accept spec | `superpowers:brainstorming` or `workflow:planner` |
+| 1 | Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | accept intent | `workflow:intent`, then **`/grill-me`** until no open questions |
+| 2 | Spec | `docs/superpowers/specs/<date>-<slug>-design.md` + **`GLOSSARY.md`, `docs/adr/`** | accept spec | **`/grill-with-docs`** in the main session, then `workflow:planner` |
 | 3 | Plan | `docs/superpowers/plans/<date>-<slug>.md` | accept plan | `workflow:planner`; big work → `workflow:agent-pipeline` |
 | 4 | Build | code + tests on a branch/worktree | — (auto mode) | agents `workflow:backend` / `workflow:frontend`; `workflow:fakes-and-fast-tests`, `workflow:testing` |
 | 5 | Verify | gate output pasted in chat | — | repo's local gate (CLAUDE.md "Verify"), then `workflow:verifier` |
-| 6 | Review | review findings fixed | — | `workflow:reviewer` (bugs + security + plan, uses `REVIEW.md`) |
+| 6 | Review | review findings fixed | — | `workflow:reviewer`: bugs, security, plan, tests, **ponytail**, **docs** (uses `REVIEW.md`) |
 | 7 | PR | PR with deployer checklist | **merge** | `commit-commands:commit-push-pr` |
 | 8 | Deploy | GitHub Actions run | user merges | repo's deploy workflow; agent never pushes to main |
 | 9 | Maintain | new `docs/intent/…` from a failure | triage | weekly e2e / Sentry failure → write an intent |
@@ -33,6 +33,14 @@ Small tasks in the main session don't need agents — just use the session model
 - **Tiny** (typo, one-line fix, config): build → verify → PR. No intent.
 - **Bug:** write a failing test first, confirm it fails for the right reason, commit it, then fix without editing the test.
 - **Feature:** all stages. More than ~3 independent parts → `workflow:agent-pipeline`.
+
+## Grilling and docs (required for features)
+- **Intent:** after writing it, run `/grill-me` (mattpocock `grilling`): numbered questions with recommended answers, round by round, until nothing is left assumed. Fold the answers into the intent before accepting it.
+- **Spec/plan:** run `/grill-with-docs` (grilling + `domain-modeling`) in the **main session** — agents can't interview the user. It writes `GLOSSARY.md` (terms) and `docs/adr/NNNN-<decision>.md` (decisions) in the repo as they settle. Then the planner works from the settled answers, the glossary and the ADRs.
+- Docs live in the repo and are committed with the change: `GLOSSARY.md`, `docs/adr/`, `docs/intent/`, specs, plans. A change that renames a domain term or makes a lasting decision updates them in the same PR.
+
+## Ponytail (required in every stage)
+Every session and agent loads `ponytail:ponytail`: smallest complete change, no speculative code, `shortcut:` comments for known limits. At the end, `ponytail:ponytail-review` runs inside the reviewer; `/ponytail-debt` lists deferred shortcuts before a release.
 
 ## Rules that hold in every stage
 - Work inside the repo folder so its CLAUDE.md, skills and settings load.

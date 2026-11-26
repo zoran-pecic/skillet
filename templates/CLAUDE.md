@@ -15,7 +15,8 @@ One sentence: what this is and who uses it.
 - <the 5–10 rules that matter; link docs/adr/ for the reasoning>
 
 ## Where things are
-- Intents `docs/intent/` · specs `docs/superpowers/specs/` · plans `docs/superpowers/plans/` · decisions `docs/adr/`
+- Terms `GLOSSARY.md` (use these words in code and docs) · decisions `docs/adr/`
+- Intents `docs/intent/` · specs `docs/superpowers/specs/` · plans `docs/superpowers/plans/`
 
 ## Things Claude gets wrong
 - <add one line each time the same mistake happens twice>

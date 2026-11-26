@@ -78,6 +78,25 @@ for p in "${plugins[@]}"; do
   claude plugin update "$p" || failed+=("$p")
 done
 
+# Final check: the skills the flow can't work without must be installed.
+if ! $music; then
+  required=(
+    "workflow@skillet:flow intent testing fakes-and-fast-tests agent-pipeline"
+    "ponytail@ponytail:ponytail ponytail-review ponytail-debt"
+    "mattpocock-skills@mattpocock:grill-me grill-with-docs grilling domain-modeling tdd"
+    "superpowers@claude-plugins-official:brainstorming writing-plans"
+  )
+  echo "== checking required skills"
+  for entry in "${required[@]}"; do
+    plugin="${entry%%:*}"
+    skills_line="$(claude plugin details "$plugin" 2>/dev/null | grep -m1 'Skills (')"
+    for s in ${entry#*:}; do
+      if [[ " $(echo "$skills_line" | tr ',' ' ') " == *" $s "* ]]; then echo "  ok  $plugin:$s"
+      else echo "  MISSING  $plugin:$s"; failed+=("missing skill $plugin:$s"); fi
+    done
+  done
+fi
+
 if ! $music && [[ ! -f "$HOME/.claude/CLAUDE.md" ]]; then
   cp "$here/templates/user-CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 fi
