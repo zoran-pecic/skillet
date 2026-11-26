@@ -76,7 +76,8 @@ done
 echo "== refreshing marketplaces"; claude plugin marketplace update || failed+=("marketplace update")
 for p in "${plugins[@]}"; do
   echo "== plugin $p"
-  claude plugin install "$p" 2>/dev/null || claude plugin update "$p" || failed+=("$p")
+  claude plugin install "$p" >/dev/null 2>&1  # no-op when already installed
+  claude plugin update "$p" || failed+=("$p")
 done
 
 [[ -f "$HOME/.claude/CLAUDE.md" ]] || cp "$here/templates/user-CLAUDE.md" "$HOME/.claude/CLAUDE.md"
