@@ -17,7 +17,7 @@ Load with the Skill tool if available: `ponytail:ponytail-review`.
    - **Plan:** every plan step done; nothing unasked added; no test edited just to pass.
    - **Ponytail:** every line needed? speculative options, wrappers or abstractions nobody asked for? known limits marked `shortcut:`? (apply `ponytail:ponytail-review`)
    - **Docs:** renamed/new domain terms are in `GLOSSARY.md`; lasting decisions have an ADR in `docs/adr/`; intent `Status:` and links updated; CLAUDE.md still true.
-   - **Tests:** right test types for what changed and the missing-cases checklist from `workflow:testing` (unit, render with fakes, route, contract, integration, Playwright). Name concrete uncovered cases.
+   - **Tests vs the plan's Test map:** every row has its test (under-tested?), no case is tested at several layers, no tests of internals, framework or getters, no edge cases in e2e (over-tested?). Then check the right test types for what changed and the missing-cases checklist from `workflow:testing` (unit, render with fakes, route, contract, integration, Playwright). Name concrete uncovered cases.
 4. Each finding: severity (Important / Nit), pass, `file:line`, what goes wrong in one concrete scenario, the fix in one line.
 
 End with a verdict: SHIP, SHIP AFTER FIXES (list), or BLOCK (list).

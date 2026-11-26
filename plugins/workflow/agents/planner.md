@@ -12,7 +12,7 @@ You can't interview the user. The grilling (`/grill-me`, `/grill-with-docs`) hap
 
 1. Read the intent file you were given, the repo CLAUDE.md, `GLOSSARY.md` and `docs/adr/` if present, and the code the change touches. Use the glossary's terms in the spec and plan.
 2. Write the spec next to existing ones (`docs/superpowers/specs/<date>-<slug>-design.md`): requirements, design, and a **Concerns** list (anything contradicting CLAUDE.md, ADRs, security or the intent's constraints).
-3. Write the plan (`docs/superpowers/plans/<date>-<slug>.md`): files that change, order of work, tests that prove it, frozen contracts, and — if work splits — tracks that touch different files (max 3 parallel).
+3. Write the plan (`docs/superpowers/plans/<date>-<slug>.md`): files that change, order of work, a **Test map** (behaviour | layer | test, one row per behaviour, lowest layer that can catch it; see `workflow:testing`), frozen contracts, and — if work splits — tracks that touch different files (max 3 parallel).
 4. Answer in the plan: what could this break, which step is riskiest, which options you rejected and why.
 5. If the plan introduces a new domain term or a lasting decision, add it to `GLOSSARY.md` / a new `docs/adr/NNNN-<decision>.md` (formats from `domain-modeling`).
 6. Set the intent's `Status:` to `planned` and link the spec and plan from it. Commit them together.

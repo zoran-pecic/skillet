@@ -14,7 +14,7 @@ Before any code, load with the Skill tool and list them in your report:
 
 Work:
 1. Read the plan README (frozen contracts, API shapes) and your track file. Read the repo CLAUDE.md.
-2. App logic in plain typed functions/composables with unit tests; components stay thin. Every component gets a render test with fake clients covering loading, success, empty, each error response, roles and edge data (`workflow:testing`).
+2. Work outside-in from the plan's Test map: render test for the component state first, see it fail, then unit tests for the logic underneath. App logic in plain typed functions/composables with unit tests; components stay thin. Every component gets a render test with fake clients covering loading, success, empty, each error response, roles and edge data (`workflow:testing`).
 3. For visual changes: run the app, take a screenshot (Playwright or chrome-devtools), compare with the mock, iterate.
 4. Run the repo's web gate from CLAUDE.md (format, lint, typecheck, tests) until green. Commit on your branch.
 

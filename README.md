@@ -45,7 +45,7 @@ Release steps:
 
 ```bash
 # edit skills/agents/hooks, then:
-sed -i 's/"version": "0.5.0"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
+sed -i 's/"version": "0.6.0"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
 # add a CHANGELOG entry
 claude plugin validate . && claude plugin validate plugins/workflow
 git commit -am "workflow 0.4.0: <what>" && git tag -a v0.4.0 -m "v0.4.0" && git push --follow-tags
@@ -143,6 +143,13 @@ cp ~/Private/skillet/templates/project-settings.json .claude/settings.json   # t
 | DB behaviour | integration on real Postgres |
 | Main user flow | Playwright end-to-end (+ screenshots for visual changes) |
 | Bug | failing test first |
+
+**Strategy: outside-in to decide, bottom-heavy to write.** Every plan has a **Test map** with one row per behaviour,
+tested once at the lowest layer that can catch it. You start from the outermost failing test and drive down to unit
+tests. That gives many fast tests on fakes, a few database tests, and one Playwright spec per top user flow.
+
+- **Under-tested:** a behaviour, error or role with no test, or a logic line you can flip without any test failing.
+- **Over-tested:** the same case at several layers, tests of internals or the framework, edge cases in e2e, or tests that only exist to raise coverage.
 
 Before saying done, the missing-cases checklist runs: inputs, every response, state, security, money, side effects.
 Any case nobody thought of gets reported. Details: [`skills/testing`](plugins/workflow/skills/testing/SKILL.md).

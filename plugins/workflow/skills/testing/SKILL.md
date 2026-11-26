@@ -5,6 +5,60 @@ description: Which tests to write for what you are testing, and how to find the 
 
 # Testing: right test for the thing, then hunt the missing cases
 
+## 0. Strategy: outside-in to decide, bottom-heavy to write
+
+Neither pure top-down nor pure bottom-up:
+
+- **Outside-in for *what* to test.** Start from the intent's outcome and the plan's behaviours ("an admin invites a
+  lawyer by email; an unknown email gets a clear error"). Each behaviour is a row in the plan's **Test map**. Write the
+  outermost test that proves it first and watch it fail (route test, or render test for UI; Playwright only for a top
+  flow), then drive down: unit tests for the rules it needs, until it passes. This is the TDD double loop.
+- **Bottom-heavy for *how many*.** Each case is tested **once, at the lowest layer that can catch it**. Most tests end
+  up as unit and render/route tests on fakes (ms); a few integration tests for what only the DB does; very few
+  end-to-end tests for the flows that hurt most if broken.
+
+Pure bottom-up tests every function and still misses whether the feature works. Pure top-down puts edge cases into
+slow, flaky end-to-end tests. Outside-in + bottom-heavy avoids both.
+
+### The Test map (in every plan)
+
+| Behaviour (from intent/spec) | Layer | Test |
+|---|---|---|
+| Admin invites lawyer → 201, one mail sent | route on fakes | `test_invite_sends_one_mail` |
+| Unknown/invalid email → 422 with field error | route on fakes | `test_invite_rejects_invalid_email` |
+| Email rules (case, whitespace, duplicates) | unit | `test_normalize_email[...]` table |
+| Other office's lawyer → 404 | route on fakes | `test_invite_other_office_404` |
+| Invite form: loading, success, 422 under field, 500 banner, double-click sends once | render with fakes | `InviteForm.test.ts` |
+| Unique email per office in the DB | integration (`db`) | contract test `test_create_duplicate_email` |
+| Admin invites, lawyer accepts and signs in | Playwright (top flow) | `invite.spec.ts` |
+
+Every behaviour has exactly one row. The reviewer checks the diff against this map.
+
+## Not over-testing, not under-testing
+
+**Under-tested when:**
+- a behaviour or acceptance criterion in the intent/plan has no row in the Test map;
+- a branch, error response or role has no test (missing-cases checklist below);
+- deleting or flipping a line of logic (`>` → `>=`, removing a permission check) breaks no test. Try this on the risky lines;
+- a bug reached production. Add a test at the lowest layer that reproduces it, then fix.
+
+**Over-tested when:**
+- the same case is tested at several layers. Validation edge cases belong in unit tests, one route test proves the
+  mapping to 422, and Playwright only covers the happy path;
+- tests break on a refactor that changed no behaviour. They test internals, private methods or mock call order. Test the public surface instead;
+- tests cover the framework or library (Pydantic validating a type, Vue rendering a prop) or trivial getters and pass-throughs;
+- there are snapshot tests of whole pages or big JSON blobs. Assert the few things that matter;
+- an end-to-end test exists for an edge case, or a test needs `sleep`/retries to pass;
+- you're writing a test only to raise a coverage number. Coverage is a hint for finding gaps, never a target.
+
+**Rule of thumb per feature:**
+- one route test per status code the endpoint can return;
+- one render test per UI state;
+- one unit test table per rule;
+- contract tests per client method;
+- integration tests only for database behaviour;
+- at most one Playwright spec per top user flow.
+
 ## 1. Pick the test types by what changed
 
 | You changed | Write | Where / how |

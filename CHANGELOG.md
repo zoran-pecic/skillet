@@ -3,6 +3,11 @@
 Versions follow `plugins/workflow/.claude-plugin/plugin.json` and git tags (`v0.3.0`).
 Patch = wording/fixes, minor = new skill/agent/hook or changed behaviour, major = breaking change to the flow or file layout.
 
+## 0.6.0 — 2026-11-26
+- Testing strategy: outside-in to decide what to test, bottom-heavy to write it (each case once, lowest layer that catches it).
+- Plans carry a Test map (behaviour | layer | test); builders work outside-in from it; reviewer checks it for under- and over-testing.
+- Signals for over- and under-testing in the `testing` skill.
+
 ## 0.5.0 — 2026-11-26
 - Grilling is part of the flow: `/grill-me` on every intent, `/grill-with-docs` before the spec (main session), writing `GLOSSARY.md` + `docs/adr/` in the repo.
 - Ponytail required in every stage; reviewer checks ponytail and docs.
