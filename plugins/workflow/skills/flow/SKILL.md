@@ -9,15 +9,25 @@ Every stage ends by committing one artifact; the next stage starts by reading it
 
 | # | Stage | Artifact (committed) | Gate (user) | How |
 |---|---|---|---|---|
-| 1 | Intent | `docs/intent/<date>-<slug>.md` | accept intent | `workflow:intent` skill |
-| 2 | Spec | `docs/superpowers/specs/<date>-<slug>-design.md` | accept spec | `superpowers:brainstorming` |
-| 3 | Plan | `docs/superpowers/plans/<date>-<slug>.md` | accept plan | `superpowers:writing-plans`; big work → `workflow:agent-pipeline` |
+| 1 | Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | accept intent | `workflow:intent` skill |
+| 2 | Spec | `docs/superpowers/specs/<date>-<slug>-design.md` | accept spec | `superpowers:brainstorming` or `workflow:planner` |
+| 3 | Plan | `docs/superpowers/plans/<date>-<slug>.md` | accept plan | `workflow:planner`; big work → `workflow:agent-pipeline` |
 | 4 | Build | code + tests on a branch/worktree | — (auto mode) | agents `workflow:backend` / `workflow:frontend`; `workflow:fakes-and-fast-tests` |
 | 5 | Verify | gate output pasted in chat | — | repo's local gate (CLAUDE.md "Verify"), then `workflow:verifier` |
-| 6 | Review | review findings fixed | — | `/code-review` or `ponytail:ponytail-review`, against `REVIEW.md` |
+| 6 | Review | review findings fixed | — | `workflow:reviewer` (bugs + security + plan, uses `REVIEW.md`) |
 | 7 | PR | PR with deployer checklist | **merge** | `commit-commands:commit-push-pr` |
 | 8 | Deploy | GitHub Actions run | user merges | repo's deploy workflow; agent never pushes to main |
 | 9 | Maintain | new `docs/intent/…` from a failure | triage | weekly e2e / Sentry failure → write an intent |
+
+## Which model does what
+| Job | Model | Agent |
+|---|---|---|
+| Spec + plan | Opus (Fable for hard architecture/security design — ~2× the cost) | `workflow:planner` |
+| Implementation of an accepted plan | Sonnet | `workflow:backend`, `workflow:frontend` |
+| Verify (run gate + app) | Sonnet | `workflow:verifier` |
+| Code + security review | Opus, fresh context, never the agent that wrote the code | `workflow:reviewer` |
+
+Small tasks in the main session don't need agents — just use the session model.
 
 ## Sizing — skip stages for small work
 - **Tiny** (typo, one-line fix, config): build → verify → PR. No intent.

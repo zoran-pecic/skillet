@@ -19,13 +19,20 @@ Full table: [`plugins/workflow/skills/flow/SKILL.md`](plugins/workflow/skills/fl
 | Piece | What it does |
 |---|---|
 | skill `flow` | The end-to-end loop, stage sizing (tiny / bug / feature), rules for every stage |
-| skill `intent` | Writes `docs/intent/<date>-<slug>.md`; parks new asks during a build instead of growing the plan |
+| skill `intent` | One file per idea in `docs/intent/` with a `Status:` (draft → accepted → planned → in-progress → done); "what's next" picks the next accepted one |
 | skill `agent-pipeline` | Opus plans → Sonnet tracks in worktrees (≤3) → integrate → verifier → one PR with deployer checklist |
 | skill `fakes-and-fast-tests` | Client interfaces + fakes, composition root, pure functions, cheapest test layer |
+| agent `planner` | Opus: intent → spec + plan with risks and tracks (run with Fable for hard design) |
 | agent `backend` / `frontend` | Sonnet implementers that load ponytail + domain skills (no more general-purpose) |
-| agent `verifier` | Fresh-context check against the plan; reports READY / NOT READY |
+| agent `verifier` | Sonnet, fresh-context check against the plan; reports READY / NOT READY |
+| agent `reviewer` | Opus, fresh-context bugs + security + matches-plan review; SHIP / FIXES / BLOCK |
 | hook `guard.py` | Blocks reading `.env`/secrets/keys, `rm -rf ~`, force/direct push to main |
 | `templates/` | `user-CLAUDE.md`, repo `CLAUDE.md`, `REVIEW.md`, per-project `settings.json` |
+
+## Models
+
+Opus plans (Fable for hard design), Sonnet implements and verifies, Opus reviews in a fresh context.
+The playbook doesn't prescribe models — this split is ours: strongest reasoning where mistakes are cheapest to fix (plan) and where they are caught (review), cheaper model where it just follows the plan.
 
 ## Install on a new machine
 

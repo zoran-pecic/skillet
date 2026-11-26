@@ -1,20 +1,40 @@
 ---
 name: intent
-description: Capture a new idea, feature, bug or change request as docs/intent/<date>-<slug>.md before any spec, plan or code. Use when the user describes something new they want built or changed in a repo ("I want…", "add…", "can we have…"), and when new requests arrive while a plan is already being implemented.
+description: Capture ideas, features, bugs or change requests as one file each in docs/intent/, keep them as a backlog with a status, and pick the next one to implement. Use when the user describes something new they want built or changed ("I want…", "add…", "can we have…"), when new requests arrive while a plan is being implemented, and when the user asks "what's next", "show the backlog", or "implement the next intent".
 ---
 
-# Intent first
+# Intents: one file per idea, a backlog you implement one by one
 
 Every change starts as one committed file the next stage can read. Nothing is planned or built from chat alone.
 
-## Steps
+## Folder
 
-1. Ask only what is missing for the five sections below (scope, users, constraints, what "done" looks like). Batch questions; don't interrogate.
+```
+docs/intent/
+  2026-11-26-invite-lawyers.md      Status: accepted
+  2026-11-27-expense-prices-api.md  Status: draft
+  2026-11-20-soft-delete.md         Status: done
+```
+
+One idea per file — several ideas in one message become several files. Files never move; the `Status:` line is the state.
+
+| Status | Meaning |
+|---|---|
+| `draft` | written, user hasn't accepted yet |
+| `accepted` | user said yes — waiting in the backlog |
+| `planned` | spec + plan written and linked |
+| `in-progress` | being built (only one or a few at a time) |
+| `done` | merged; PR link added |
+| `dropped` | decided not to do it; one line why |
+
+## Write an intent
+
+1. Ask only what is missing for the sections below. Batch questions.
 2. Write `docs/intent/YYYY-MM-DD-<slug>.md`:
 
 ```markdown
 # Intent: <title>
-Author: <user>. Status: draft.
+Status: draft · Priority: P1|P2|P3 · Author: <user>
 
 ## Problem
 What can't be done today, who it hurts.
@@ -33,11 +53,20 @@ What we are deliberately not doing.
 
 ## Open questions
 Anything unresolved.
+
+## Links
+Spec: – · Plan: – · PR: –
 ```
 
-3. Show it to the user, apply corrections, commit it (`docs: intent <slug>`).
-4. Only after the user accepts it: brainstorm the spec and write the plan (superpowers brainstorming / writing-plans), each committed next to the intent.
+3. Show it, apply corrections. When the user accepts, set `Status: accepted` and commit (`docs: intent <slug>`).
+
+## Backlog and "what's next"
+
+- **Show backlog:** `grep -H "^Status:" docs/intent/*.md` → table of title, status, priority, date.
+- **Next:** the `accepted` intent with the best priority, oldest first. Say which one and why, then hand it to planning (`workflow:planner`, or `workflow:agent-pipeline` if it's big).
+- Update `Status:` and `## Links` as it moves: `planned` → `in-progress` → `done` (add the PR link), in the same commit as the work.
+- Keep at most one or two intents `in-progress` at a time.
 
 ## Requests that arrive mid-build
 
-If a plan is already being implemented, do not silently grow it. Append the new ask to a new or existing *draft* intent and tell the user: "parked in docs/intent/<file>; it goes in after the current plan merges — or say 'add now' to change the running plan". Only change the running plan when the user says so, and update the plan file in the same commit.
+Don't silently grow the running plan. Write each new ask as its own `draft` intent and say: "parked in docs/intent/<file>; it goes after the current one — or say 'add now' to change the running plan". Only change the running plan when the user says so, and update the plan file in the same commit.
