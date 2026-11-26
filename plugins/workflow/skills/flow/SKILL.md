@@ -1,0 +1,32 @@
+---
+name: flow
+description: The user's end-to-end way of building software with Claude — intent → spec → plan → build → verify → review → PR → deploy → maintain, with a committed artifact and a human gate at each step. Use at the start of any feature, bug fix or change in a code repo, when the user asks "how do we work", "what's next", or when deciding whether to plan, build, review or ship.
+---
+
+# The flow
+
+Every stage ends by committing one artifact; the next stage starts by reading it. The user decides at each gate.
+
+| # | Stage | Artifact (committed) | Gate (user) | How |
+|---|---|---|---|---|
+| 1 | Intent | `docs/intent/<date>-<slug>.md` | accept intent | `workflow:intent` skill |
+| 2 | Spec | `docs/superpowers/specs/<date>-<slug>-design.md` | accept spec | `superpowers:brainstorming` |
+| 3 | Plan | `docs/superpowers/plans/<date>-<slug>.md` | accept plan | `superpowers:writing-plans`; big work → `workflow:agent-pipeline` |
+| 4 | Build | code + tests on a branch/worktree | — (auto mode) | agents `workflow:backend` / `workflow:frontend`; `workflow:fakes-and-fast-tests` |
+| 5 | Verify | gate output pasted in chat | — | repo's local gate (CLAUDE.md "Verify"), then `workflow:verifier` |
+| 6 | Review | review findings fixed | — | `/code-review` or `ponytail:ponytail-review`, against `REVIEW.md` |
+| 7 | PR | PR with deployer checklist | **merge** | `commit-commands:commit-push-pr` |
+| 8 | Deploy | GitHub Actions run | user merges | repo's deploy workflow; agent never pushes to main |
+| 9 | Maintain | new `docs/intent/…` from a failure | triage | weekly e2e / Sentry failure → write an intent |
+
+## Sizing — skip stages for small work
+- **Tiny** (typo, one-line fix, config): build → verify → PR. No intent.
+- **Bug:** write a failing test first, confirm it fails for the right reason, commit it, then fix without editing the test.
+- **Feature:** all stages. More than ~3 independent parts → `workflow:agent-pipeline`.
+
+## Rules that hold in every stage
+- Work inside the repo folder so its CLAUDE.md, skills and settings load.
+- New asks during a build go to a draft intent, not into the running plan (unless the user says "add now").
+- When Claude makes the same mistake twice, add one line to the repo's CLAUDE.md "Things Claude gets wrong".
+- "Done" means the local gate ran green and its output was shown. No claims without output.
+- Keep the user posted: one line per finished step; for long runs keep a live status page.

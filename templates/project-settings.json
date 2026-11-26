@@ -1,0 +1,16 @@
+{
+  "enabledPlugins": {
+    "workflow@zp-plugins": true,
+    "ponytail@ponytail": true,
+    "superpowers@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "mattpocock-skills@mattpocock": true,
+    "bitwize-music@bitwize-music": false,
+    "oracle-ai-data-platform-workbench-databricks-migrator@claude-plugins-official": false,
+    "be-energysage@es-claude-plugins": false,
+    "fe-energysage@es-claude-plugins": false
+  }
+}

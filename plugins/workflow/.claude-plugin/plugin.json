@@ -1,0 +1,6 @@
+{
+  "name": "workflow",
+  "version": "0.1.0",
+  "description": "Intent → plan → parallel build → verify → one PR. Skills, agents and guard hooks.",
+  "author": { "name": "zoran-pecic" }
+}
