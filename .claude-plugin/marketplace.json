@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "zp-plugins",
+  "name": "skillet",
   "description": "Personal Claude Code workflow: intent-first planning, agent pipeline, fast tests with fakes, safety hooks",
   "owner": { "name": "zoran-pecic" },
   "plugins": [

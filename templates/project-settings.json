@@ -1,6 +1,6 @@
 {
   "enabledPlugins": {
-    "workflow@zp-plugins": true,
+    "workflow@skillet": true,
     "ponytail@ponytail": true,
     "superpowers@claude-plugins-official": true,
     "commit-commands@claude-plugins-official": true,

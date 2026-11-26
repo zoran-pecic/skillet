@@ -1,80 +1,162 @@
-# zp-plugins — my Claude Code workflow
+# 🍳 skillet
 
-One place for how I build software with Claude, installable on any machine.
+The pan I cook my Claude Code skills in. One repo with my workflow (skills, agents, hooks, templates) and the list of
+every outside plugin I use, installable and updatable on any machine with one command.
+
 Based on Anthropic's *AI-Native SDLC Playbook*, cut down for a solo developer.
+
+---
+
+## Install on a new machine
+
+Needs: Claude Code, `git`, and GitHub access to this private repo (`gh auth login`).
+
+```bash
+git clone https://github.com/zoran-pecic/skillet ~/Private/skillet
+~/Private/skillet/install.sh          # skillet + core + optional plugins
+# or
+~/Private/skillet/install.sh --all    # also work (EnergySage) and hobby (music) plugins
+```
+
+It does four things:
+1. Adds the marketplaces: `zoran-pecic/skillet` from GitHub plus the outside ones in [PLUGINS.md](PLUGINS.md).
+2. Installs the `workflow` plugin and the outside plugins.
+3. Copies `templates/user-CLAUDE.md` to `~/.claude/CLAUDE.md`, but only if that file doesn't exist yet.
+4. Prints anything that failed.
+
+Restart Claude Code afterwards.
+
+## Update (any machine)
+
+```bash
+cd ~/Private/skillet && git pull && ./install.sh
+```
+
+`install.sh` is safe to re-run. It refreshes every marketplace and updates installed plugins to the newest version.
+Only the plugin itself: `claude plugin marketplace update skillet && claude plugin update workflow@skillet`.
+
+## Versions
+
+- The version lives in `plugins/workflow/.claude-plugin/plugin.json`. **Bump it on every change.** Claude Code only
+  updates a plugin when its version changes.
+- Every release gets a git tag (`v0.3.0`) and a line in [CHANGELOG.md](CHANGELOG.md).
+- Patch: wording or fixes. Minor: a new skill, agent or hook, or changed behaviour. Major: a breaking change to the flow or file layout.
+
+Release steps:
+
+```bash
+# edit skills/agents/hooks, then:
+sed -i 's/"version": "0.3.0"/"version": "0.4.0"/' plugins/workflow/.claude-plugin/plugin.json
+# add a CHANGELOG entry
+claude plugin validate . && claude plugin validate plugins/workflow
+git commit -am "workflow 0.4.0: <what>" && git tag v0.4.0 && git push --follow-tags
+```
+
+To try changes before pushing, run `./install.sh --local`. It points the `skillet` marketplace at this checkout.
+Run `./install.sh` again to switch back to GitHub.
+
+---
 
 ## The flow
 
 ```
-idea ─▶ intent.md ─▶ spec ─▶ plan ─▶ build ─▶ verify ─▶ review ─▶ PR ─▶ deploy ─▶ maintain ─┐
-          ▲ gate      ▲ gate   ▲ gate   (auto, ≤3 worktrees)          ▲ I merge           │
-          └───────────────────────── failure becomes a new intent ◀──────────────────────┘
+idea ─▶ intent ─▶ spec ─▶ plan ─▶ build ─▶ verify ─▶ review ─▶ PR ─▶ deploy ─▶ maintain ─┐
+         ▲ gate    ▲ gate  ▲ gate  (auto, ≤3 worktrees)            ▲ I merge             │
+         └──────────────────────── a failure becomes a new intent ◀─────────────────────┘
 ```
 
 Every stage commits one file the next stage reads. I decide at the gates; Claude does the rest.
-Full table: [`plugins/workflow/skills/flow/SKILL.md`](plugins/workflow/skills/flow/SKILL.md).
 
-## What's inside (`workflow` plugin)
+| Stage | File | Who |
+|---|---|---|
+| Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | `intent` skill |
+| Spec + plan | `docs/superpowers/specs/…`, `docs/superpowers/plans/…` | `planner` agent (Opus; Fable for hard design) |
+| Build | branch / worktree | `backend`, `frontend` agents (Sonnet) |
+| Verify | gate output | `verifier` agent (Sonnet) |
+| Review | findings fixed | `reviewer` agent (Opus, fresh context) |
+| PR | PR with deployer checklist | `/commit-push-pr` |
 
-| Piece | What it does |
+Small work skips stages. A typo goes straight to build and PR. A bug starts with a failing test.
+
+## How to use it day to day
+
+Always start Claude **inside the repo** (`cd okno-lab && claude`), so the repo's CLAUDE.md, skills and settings load.
+
+| You say | What happens |
 |---|---|
-| skill `flow` | The end-to-end loop, stage sizing (tiny / bug / feature), rules for every stage |
-| skill `intent` | One file per idea in `docs/intent/` with a `Status:` (draft → accepted → planned → in-progress → done); "what's next" picks the next accepted one |
-| skill `agent-pipeline` | Opus plans → Sonnet tracks in worktrees (≤3) → integrate → verifier → one PR with deployer checklist |
-| skill `fakes-and-fast-tests` | Client interfaces + fakes, composition root, pure functions, cheapest test layer |
-| agent `planner` | Opus: intent → spec + plan with risks and tracks (run with Fable for hard design) |
-| agent `backend` / `frontend` | Sonnet implementers that load ponytail + domain skills (no more general-purpose) |
-| agent `verifier` | Sonnet, fresh-context check against the plan; reports READY / NOT READY |
-| agent `reviewer` | Opus, fresh-context bugs + security + matches-plan review; SHIP / FIXES / BLOCK |
-| hook `guard.py` | Blocks reading `.env`/secrets/keys, `rm -rf ~`, force/direct push to main |
-| `templates/` | `user-CLAUDE.md`, repo `CLAUDE.md`, `REVIEW.md`, per-project `settings.json` |
+| "I want X, and also Y" | Two draft intents in `docs/intent/`; you accept them |
+| "show the backlog" | Table of intents with status and priority |
+| "implement the next intent" | planner → backend/frontend → verifier → reviewer → PR |
+| "plan this with fable" | The planner runs on Fable 5.2 for a hard design |
+| "add Z" while a build is running | Z is parked as a new draft intent, not added to the running plan |
+| "add now" | Z is added to the running plan and the plan file is updated |
 
-## Models
+## What's inside
 
-Opus plans (Fable for hard design), Sonnet implements and verifies, Opus reviews in a fresh context.
-The playbook doesn't prescribe models — this split is ours: strongest reasoning where mistakes are cheapest to fix (plan) and where they are caught (review), cheaper model where it just follows the plan.
-
-## Install on a new machine
-
-```bash
-git clone https://github.com/zoran-pecic/claude-marketplace ~/Private/claude-marketplace
-claude plugin marketplace add ~/Private/claude-marketplace     # or: claude plugin marketplace add zoran-pecic/claude-marketplace
-claude plugin install workflow@zp-plugins
-cp ~/Private/claude-marketplace/templates/user-CLAUDE.md ~/.claude/CLAUDE.md
+```
+skillet/
+├── .claude-plugin/marketplace.json     marketplace "skillet"
+├── plugins/workflow/                   the plugin (versioned)
+│   ├── skills/flow                     the end-to-end loop, sizing, model split, rules
+│   ├── skills/intent                   one file per idea, Status backlog, "what's next"
+│   ├── skills/agent-pipeline           Opus plans → Sonnet tracks in worktrees → one PR
+│   ├── skills/fakes-and-fast-tests     client interfaces + fakes on FE and BE, fast tests
+│   │   └── references/wiring.md        copy-paste FastAPI + Nuxt wiring (from spisara)
+│   ├── agents/planner.md               Opus: intent → spec + plan with risks and tracks
+│   ├── agents/backend.md, frontend.md  Sonnet: build one plan track, load domain skills
+│   ├── agents/verifier.md              Sonnet: run gate + app, READY / NOT READY
+│   ├── agents/reviewer.md              Opus: bugs + security + matches plan, SHIP / BLOCK
+│   └── hooks/guard.py                  blocks secrets, rm -rf ~, push to main
+├── templates/
+│   ├── user-CLAUDE.md                  → ~/.claude/CLAUDE.md
+│   ├── CLAUDE.md                       → repo root (keep under ~60 lines)
+│   ├── REVIEW.md                       → repo root
+│   └── project-settings.json           → <repo>/.claude/settings.json (plugins per project)
+├── PLUGINS.md                          every outside plugin + source URL
+├── install.sh                          install / update everything
+└── CHANGELOG.md
 ```
 
-Update everywhere: commit + push here, then `claude plugin marketplace update zp-plugins` on other machines
-(bump `version` in `plugins/workflow/.claude-plugin/plugin.json` when you change the plugin).
+## Set up a repo for the flow (once per repo)
 
-## Apply to a repo (once per repo)
+```bash
+cd <repo>
+cp ~/Private/skillet/templates/CLAUDE.md CLAUDE.md          # fill it in, keep it short
+cp ~/Private/skillet/templates/REVIEW.md REVIEW.md
+mkdir -p .claude docs/intent
+cp ~/Private/skillet/templates/project-settings.json .claude/settings.json   # trim to what this repo needs
+```
 
-1. `cd <repo> && claude` — always start in the repo, not in `~/Private`.
-2. `CLAUDE.md` at the root from `templates/CLAUDE.md`, under ~60 lines. Long reasoning goes to `docs/adr/`, linked.
-3. `REVIEW.md` at the root from `templates/REVIEW.md`.
-4. `.claude/settings.json` from `templates/project-settings.json` — only the plugins that repo needs.
-5. `mkdir -p docs/intent` — intents live next to specs and plans.
+## Clients and fakes (the architecture rule)
+
+Every data source and integration sits behind a per-domain client interface. Each interface has a real
+implementation and an in-memory one. One composition root picks which:
+- **API:** `create_app(settings, clients)` with a `Clients` dataclass.
+- **Web:** `plugins/services.ts` picks `api` or `memory`.
+
+Tests pass fakes, and contract tests prove that the fakes behave like the real implementation.
+See [`references/wiring.md`](plugins/workflow/skills/fakes-and-fast-tests/references/wiring.md) for the full code.
 
 ## Improvements this encodes (and why)
 
 | # | Habit | Why |
 |---|---|---|
-| 1 | Start Claude inside the repo | Repo CLAUDE.md, skills, settings and per-project memory only load there |
-| 2 | Intent first, then freeze | Stops scope growing mid-build ("add this to the plan too") |
-| 3 | Grill the plan before agents run | Risks, riskiest step, rejected options — rework is cheap in a doc, expensive in a diff |
-| 4 | Named agents, not general-purpose | Domain skills load every time, not when remembered |
+| 1 | Start Claude inside the repo | The repo's CLAUDE.md, skills, settings and memory only load there |
+| 2 | Intent first, one file per idea, then freeze | Stops scope from growing mid-build; gives you a backlog to work through one item at a time |
+| 3 | Question the plan before agents run | Risks, the riskiest step and rejected options are cheap to fix in a doc, expensive in a diff |
+| 4 | Named agents with a model each | Domain skills always load; Opus where it matters, Sonnet where it just follows the plan |
 | 5 | Guard hook | Skills are advice; hooks always run |
-| 6 | Short CLAUDE.md + "things Claude gets wrong" | Fewer wasted tokens; mistakes don't repeat |
-| 7 | Plugins enabled per project | Fewer irrelevant skills in context, fewer wrong triggers |
-| 8 | Local review before PR (`/code-review` + `REVIEW.md`) | Catches bugs without spending Actions minutes |
-| 9 | ≤3 parallel tracks + live status | Parallelism only as fast as I can review |
-| 10 | `/clear` between unrelated tasks; Sonnet for executing plans | Context and cost |
+| 6 | Short CLAUDE.md + "Things Claude gets wrong" | Fewer wasted tokens; mistakes don't repeat |
+| 7 | Plugins per project | Fewer unrelated skills in context, fewer wrong triggers |
+| 8 | Review before the PR (`reviewer`, `REVIEW.md`) | Catches bugs and security issues without spending Actions minutes |
+| 9 | At most 3 parallel tracks + live status | Parallel work only as fast as I can review it |
+| 10 | `/clear` between unrelated tasks | Context and cost |
 
-Not adopted (enterprise-only): managed settings, eval suites in CI, OpenTelemetry, alert bands, Claude Tag.
+Not adopted (enterprise only): managed settings, eval suites in CI, OpenTelemetry, alert bands, Claude Tag.
 
-## Measuring whether it works
+## Is it working? (check monthly, from git/GitHub)
 
-Check every month or so, straight from git and GitHub:
 - Time from intent commit to merged PR.
-- PRs merged from the first implementation pass vs. needing rework.
-- Lines added to "Things Claude gets wrong" (should slow down over time).
-- Review findings per PR that cite CLAUDE.md/REVIEW.md rules (should fall).
+- Share of PRs merged after the first implementation pass.
+- How fast lines get added to "Things Claude gets wrong" (should slow down).
+- Reviewer findings per PR (should fall).
