@@ -1,0 +1,34 @@
+{
+  "name": "Klizna vrata HST",
+  "profile": "TROCAL 88 ANTRACIT",
+  "glass": "Termo staklo 4x18x4x18x4 Triple",
+  "view": "Pogled unutra",
+  "win": {
+    "kind": "door",
+    "frameMM": 80,
+    "mullionMM": 50,
+    "shape": "rect",
+    "archParts": 1,
+    "archOpens": [
+      0
+    ],
+    "sill": false,
+    "sillMM": 60,
+    "color": "anthracite",
+    "view": "inside",
+    "note": "",
+    "wMM": 2400,
+    "hMM": 2200,
+    "archMM": 400,
+    "root": {
+      "split": "v",
+      "ratio": 0.5,
+      "a": {
+        "open": 7
+      },
+      "b": {
+        "open": 0
+      }
+    }
+  }
+}

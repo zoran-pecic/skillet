@@ -28,11 +28,11 @@ marketplace entry, README/PLUGINS docs, and a zip build for Customize → Skills
 DXF/CAD output, 3D views, cutting lists and pricing (Oknolab does those), other products (shutters, gates).
 
 ## Open questions
-1. Reference drawings: which files (3–10 examples used in offers today)?
-2. Style source: match Oknolab's `WindowSketch.vue` or the reference drawings, if they differ?
-3. View: inside or outside view, and which opening-symbol convention (lines pointing to hinges or handle)?
-4. Title box content: position number, quantity, profile/system, glass?
-5. Doors: which types (entrance, balcony, sliding, interior)?
+1. ~~Reference drawings~~ settled: the 8 Oknolab demo templates rendered by Oknolab's own `sketchSvg`
+   (`plugins/drawings/skills/door-window-drawing/examples/`, SVG + the window model as JSON). Style = Oknolab's.
+2. View: inside or outside view, and which opening-symbol convention (lines pointing to hinges or handle)?
+3. Title box content: position number, quantity, profile/system, glass?
+4. Doors: which types (entrance, balcony, sliding, interior)?
 
 ## Links
 Spec: – · Plan: – · PR: –

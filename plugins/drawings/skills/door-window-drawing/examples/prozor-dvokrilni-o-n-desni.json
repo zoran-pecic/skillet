@@ -1,0 +1,34 @@
+{
+  "name": "Prozor dvokrilni o/n desni",
+  "profile": "TROCAL 70 BELA",
+  "glass": "Termo staklo 4x16x4 Solar",
+  "view": "Pogled unutra",
+  "win": {
+    "kind": "window",
+    "frameMM": 60,
+    "mullionMM": 50,
+    "shape": "rect",
+    "archParts": 1,
+    "archOpens": [
+      0
+    ],
+    "sill": false,
+    "sillMM": 60,
+    "color": "white",
+    "view": "inside",
+    "note": "",
+    "wMM": 1360,
+    "hMM": 1160,
+    "archMM": 500,
+    "root": {
+      "split": "v",
+      "ratio": 0.5,
+      "a": {
+        "open": 3
+      },
+      "b": {
+        "open": 5
+      }
+    }
+  }
+}
