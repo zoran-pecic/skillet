@@ -35,4 +35,4 @@ DXF/CAD output, 3D views, cutting lists and pricing (Oknolab does those), other 
 4. Doors: which types (entrance, balcony, sliding, interior)?
 
 ## Links
-Spec: – · Plan: – · PR: –
+Spec: – · Plan: – · PR: https://github.com/zoran-pecic/skillet/pull/1

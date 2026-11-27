@@ -2,13 +2,21 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "skillet",
   "description": "Personal Claude Code workflow: intent-first planning, agent pipeline, fast tests with fakes, safety hooks",
-  "owner": { "name": "zoran-pecic" },
+  "owner": {
+    "name": "zoran-pecic"
+  },
   "plugins": [
     {
       "name": "workflow",
       "source": "./plugins/workflow",
       "description": "Intent → plan → parallel build → verify → one PR. Skills, agents and guard hooks.",
       "category": "development"
+    },
+    {
+      "name": "drawings",
+      "source": "./plugins/drawings",
+      "description": "Door and window drawings (SVG) for offers. Also works as an uploaded skill on claude.ai.",
+      "category": "design"
     }
   ]
 }
