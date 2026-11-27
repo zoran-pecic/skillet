@@ -1,0 +1,27 @@
+{
+  "name": "Krovni prozor",
+  "profile": "VELUX VFE",
+  "glass": "Termo staklo 4x14x4",
+  "view": "Pogled unutra",
+  "win": {
+    "kind": "window",
+    "frameMM": 60,
+    "mullionMM": 50,
+    "shape": "rect",
+    "archParts": 1,
+    "archOpens": [
+      0
+    ],
+    "sill": false,
+    "sillMM": 60,
+    "color": "white",
+    "view": "inside",
+    "note": "Krovni prozor",
+    "wMM": 780,
+    "hMM": 1180,
+    "archMM": 500,
+    "root": {
+      "open": 3
+    }
+  }
+}

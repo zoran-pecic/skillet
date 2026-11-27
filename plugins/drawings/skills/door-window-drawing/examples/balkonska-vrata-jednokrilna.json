@@ -1,0 +1,35 @@
+{
+  "name": "Balkonska vrata jednokrilna",
+  "profile": "TROCAL 76 BELA",
+  "glass": "Termo staklo 4x16x4 Low-E",
+  "view": "Pogled unutra",
+  "win": {
+    "kind": "door",
+    "frameMM": 60,
+    "mullionMM": 50,
+    "shape": "rect",
+    "archParts": 1,
+    "archOpens": [
+      0
+    ],
+    "sill": false,
+    "sillMM": 60,
+    "color": "white",
+    "view": "inside",
+    "note": "",
+    "wMM": 900,
+    "hMM": 2100,
+    "archMM": 400,
+    "root": {
+      "split": "h",
+      "ratio": 0.72,
+      "open": 2,
+      "a": {
+        "panel": false
+      },
+      "b": {
+        "panel": true
+      }
+    }
+  }
+}

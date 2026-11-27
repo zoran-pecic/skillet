@@ -1,0 +1,41 @@
+{
+  "name": "Prozor trokrilni o/n srednji",
+  "profile": "TROCAL 76 BELA",
+  "glass": "Termo staklo 4x16x4 Low-E",
+  "view": "Pogled unutra",
+  "win": {
+    "kind": "window",
+    "frameMM": 60,
+    "mullionMM": 50,
+    "shape": "rect",
+    "archParts": 1,
+    "archOpens": [
+      0
+    ],
+    "sill": false,
+    "sillMM": 60,
+    "color": "white",
+    "view": "inside",
+    "note": "",
+    "wMM": 2100,
+    "hMM": 1200,
+    "archMM": 500,
+    "root": {
+      "split": "v",
+      "ratio": 0.3333333333333333,
+      "a": {
+        "open": 2
+      },
+      "b": {
+        "split": "v",
+        "ratio": 0.5,
+        "a": {
+          "open": 5
+        },
+        "b": {
+          "open": 1
+        }
+      }
+    }
+  }
+}

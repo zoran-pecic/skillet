@@ -187,3 +187,14 @@ Not adopted (enterprise only): managed settings, eval suites in CI, OpenTelemetr
 - Share of PRs merged after the first implementation pass.
 - How fast lines get added to "Things Claude gets wrong" (should slow down).
 - Reviewer findings per PR (should fall).
+
+## Door and window drawings on claude.ai
+
+The `drawings` plugin has one skill, `door-window-drawing` (Oknolab drawing style, SVG). To use it in claude.ai chat:
+
+```bash
+mkdir -p dist && (cd plugins/drawings/skills && zip -qr ../../../dist/door-window-drawing.zip door-window-drawing)
+```
+
+Upload `dist/door-window-drawing.zip` at claude.ai → Customize → Skills → + → Upload a skill. Bump the version in
+`plugins/drawings/.claude-plugin/plugin.json` on every change.
