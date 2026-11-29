@@ -15,7 +15,7 @@
     {
       "name": "drawings",
       "source": "./plugins/drawings",
-      "description": "Door and window drawings (SVG) for offers. Also works as an uploaded skill on claude.ai.",
+      "description": "Door and window drawings (SVG and PNG) for offers. Also works as an uploaded skill on claude.ai.",
       "category": "design"
     }
   ]

@@ -1,12 +1,15 @@
 ---
 name: door-window-drawing
-description: Draws a professional 2D front-view drawing of a window or door (PVC/ALU/wood joinery) as one self-contained SVG for customer offers, in the Oknolab house style - frame, sashes, glass, opening symbols, handles, dimensions in mm and a caption. Use whenever the user asks to draw, sketch or show a window, door, balcony door, sliding/HST door, fixed glazing or roof window ("prozor", "vrata", "balkonska vrata", "klizna", "fiksni", "krilo", "o/n", "kip"), or to change one already drawn.
+description: Draws a professional 2D front-view drawing of a window or door (PVC/ALU/wood joinery) as one self-contained SVG, plus a PNG image of it when code can run, for customer offers, in the Oknolab house style - frame, sashes, glass, opening symbols, handles, dimensions in mm and a caption. Use whenever the user asks to draw, sketch or show a window, door, balcony door, sliding/HST door, fixed glazing or roof window ("prozor", "vrata", "balkonska vrata", "klizna", "fiksni", "krilo", "o/n", "kip"), or to change one already drawn.
 ---
 
 # Door and window drawing
 
 Output **one SVG** in a code block (and as a file/artifact when the surface supports it), then one line saying what was drawn.
-No scripts, no external fonts or images, no CSS classes needed. It must print cleanly on an A4 offer.
+The SVG itself has no scripts, no external fonts or images, no CSS classes. It must print cleanly on an A4 offer.
+
+When you can run code (Claude Code, or claude.ai with code execution), also return a **PNG** of the drawing: see
+section 9. The SVG stays the source; the PNG is rendered from it, never drawn separately.
 
 ## 1. Read the request into a model first
 
@@ -103,6 +106,24 @@ user's note (e.g. "Krovni prozor") in `#6b7280`.
 - part sizes add up to W and H; the dimension labels show the user's numbers
 - every apex points to the handle and the handle sits on the same side
 - nothing outside the viewBox; the SVG opens on its own (xmlns set)
+
+## 9. PNG image
+
+Offers in Word, e-mail or chat apps usually need a picture, not SVG. When code can run:
+
+1. Save the SVG to a file named after the drawing, e.g. `prozor-dvokrilni-1560x1300.svg`.
+2. Run `python3 scripts/svg_to_png.py <file>.svg` (path relative to this skill's folder). It writes `<file>.png` next
+   to the SVG and prints its path and pixel size.
+3. Give the user the PNG as a file (and show it when the surface can), together with the SVG.
+
+Options: `--width 1600` (pixels, default 1600; height follows the viewBox; use 2400+ for large print),
+`--transparent` (default is a white background), a second argument for another output path.
+The script uses whichever renderer is installed (cairosvg, rsvg-convert, Inkscape, headless Chrome, ImageMagick);
+if it reports that none worked, run `pip install cairosvg` and try again.
+
+Look at the PNG before answering: labels must not be cut off and text must not have turned into boxes. If the user
+asks only for a PNG, still draw the SVG first and return the PNG as the result. When code cannot run, return the SVG
+and say that a PNG needs code execution turned on.
 
 ## Examples
 
