@@ -20,8 +20,9 @@ marketplace entry, README/PLUGINS docs, and a zip build for Customize → Skills
 
 ## Constraints
 - Reference drawings committed to the repo contain no customer names, addresses or prices.
-- SVG only, self-contained (no scripts, no external links), dimensions in mm.
-- Works in claude.ai chat without code execution being required.
+- The drawing is a self-contained SVG (no scripts, no external links), dimensions in mm.
+- Works in claude.ai chat without code execution being required; with code execution it also returns a PNG rendered
+  from the SVG (`scripts/svg_to_png.py`), for offers in Word, e-mail and chat apps.
 - No push to main; lands through a PR the user merges.
 
 ## Out of scope

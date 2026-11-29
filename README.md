@@ -190,11 +190,13 @@ Not adopted (enterprise only): managed settings, eval suites in CI, OpenTelemetr
 
 ## Door and window drawings on claude.ai
 
-The `drawings` plugin has one skill, `door-window-drawing` (Oknolab drawing style, SVG). To use it in claude.ai chat:
+The `drawings` plugin has one skill, `door-window-drawing` (Oknolab drawing style; SVG, plus a PNG
+image rendered by `scripts/svg_to_png.py` when code can run). To use it in claude.ai chat:
 
 ```bash
 mkdir -p dist && (cd plugins/drawings/skills && zip -qr ../../../dist/door-window-drawing.zip door-window-drawing)
 ```
 
 Upload `dist/door-window-drawing.zip` at claude.ai → Customize → Skills → + → Upload a skill. Bump the version in
-`plugins/drawings/.claude-plugin/plugin.json` on every change.
+`plugins/drawings/.claude-plugin/plugin.json` on every change. For PNG output on claude.ai, turn on code execution
+(Settings → Capabilities); without it the skill returns SVG only.
