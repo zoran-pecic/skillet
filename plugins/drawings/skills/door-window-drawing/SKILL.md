@@ -42,6 +42,9 @@ If something essential is missing (size), ask once; otherwise use the defaults a
   Frame 60 mm = 9, sash band = 9, mullion 50 mm = 7.5, HST frame 80 mm = 12.
 - `viewBox`: centre on the frame and grow it symmetrically until every label fits, plus 12 padding.
   Use `preserveAspectRatio="xMidYMid meet"`. No width/height attributes.
+- **White background**: the first element is always a rect covering the whole viewBox,
+  `<rect x="<vx>" y="<vy>" width="<vw>" height="<vh>" fill="#ffffff"/>` (same four numbers as the viewBox),
+  so the drawing is never transparent (dark mode, chat apps, Word).
 
 ## 3. Shapes (exact styles)
 
@@ -106,6 +109,7 @@ user's note (e.g. "Krovni prozor") in `#6b7280`.
 - part sizes add up to W and H; the dimension labels show the user's numbers
 - every apex points to the handle and the handle sits on the same side
 - nothing outside the viewBox; the SVG opens on its own (xmlns set)
+- the white background rect is first and matches the viewBox
 
 ## 9. PNG image
 
@@ -117,7 +121,7 @@ Offers in Word, e-mail or chat apps usually need a picture, not SVG. When code c
 3. Give the user the PNG as a file (and show it when the surface can), together with the SVG.
 
 Options: `--width 1600` (pixels, default 1600; height follows the viewBox; use 2400+ for large print),
-`--transparent` (default is a white background), a second argument for another output path.
+a second argument for another output path. The background is always white, never transparent.
 The script uses whichever renderer is installed (cairosvg, rsvg-convert, Inkscape, headless Chrome, ImageMagick);
 if it reports that none worked, run `pip install cairosvg` and try again.
 
@@ -127,6 +131,6 @@ and say that a PNG needs code execution turned on.
 
 ## Examples
 
-`examples/` has 8 drawings rendered by Oknolab itself: each `*.svg` with its model in `*.json`
+`examples/` has 8 drawings rendered by Oknolab itself (with the white background rect added): each `*.svg` with its model in `*.json`
 (`open` codes there: 0 fixed, 1 left, 2 right, 3 tilt, 4 left+tilt, 5 right+tilt, 6 slide left, 7 slide right).
 When unsure how something looks, open the closest example and copy its structure.

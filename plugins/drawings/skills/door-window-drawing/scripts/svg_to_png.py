@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Render a door/window drawing SVG to a PNG image.
 
-Usage: python3 svg_to_png.py drawing.svg [drawing.png] [--width 1600] [--transparent]
+Usage: python3 svg_to_png.py drawing.svg [drawing.png] [--width 1600]
 
 The pixel size comes from the SVG's viewBox (the drawings carry no width/height).
+The background is always white: a white rect is put under the drawing even if the SVG has none.
 Tries, in order: cairosvg, rsvg-convert, inkscape, headless Chrome/Chromium, ImageMagick.
 If none is installed: pip install cairosvg
 """
@@ -17,8 +18,8 @@ import sys
 import tempfile
 
 
-def sized_svg(svg, width, transparent):
-    """Return (svg with explicit pixel size and optional white background, width, height)."""
+def sized_svg(svg, width):
+    """Return (svg with explicit pixel size and a white background, width, height)."""
     root = re.search(r"<svg\b[^>]*>", svg)
     if not root:
         sys.exit("error: no <svg> element found")
@@ -35,23 +36,23 @@ def sized_svg(svg, width, transparent):
     height = max(1, round(width * h / w))
     new_tag = re.sub(r'\s(?:width|height)\s*=\s*["\'][^"\']*["\']', "", tag)
     new_tag = new_tag[:4] + f' width="{width}" height="{height}"' + new_tag[4:]
-    background = "" if transparent else f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff"/>'
+    background = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff"/>'
     return svg[: root.start()] + new_tag + background + svg[root.end():], width, height
 
 
 def with_cairosvg(src, out, w, h):
     import cairosvg  # noqa: PLC0415 (optional dependency)
 
-    cairosvg.svg2png(url=src, write_to=out, output_width=w, output_height=h)
+    cairosvg.svg2png(url=src, write_to=out, output_width=w, output_height=h, background_color="white")
 
 
 def with_rsvg(src, out, w, h):
-    subprocess.run(["rsvg-convert", "-w", str(w), "-h", str(h), "-o", out, src], check=True, capture_output=True)
+    subprocess.run(["rsvg-convert", "-w", str(w), "-h", str(h), "-b", "white", "-o", out, src], check=True, capture_output=True)
 
 
 def with_inkscape(src, out, w, h):
     subprocess.run(
-        ["inkscape", src, "--export-type=png", f"--export-filename={out}", "-w", str(w), "-h", str(h)],
+        ["inkscape", src, "--export-type=png", f"--export-filename={out}", "-w", str(w), "-h", str(h), "-b", "white", "-y", "1"],
         check=True, capture_output=True,
     )
 
@@ -79,10 +80,10 @@ def with_chrome(src, out, w, h):
     with open(src, encoding="utf-8") as f:
         svg = f.read()
     with open(page, "w", encoding="utf-8") as f:
-        f.write(f"<!doctype html><style>html,body{{margin:0;background:transparent}}svg{{display:block}}</style>{svg}")
+        f.write(f"<!doctype html><style>html,body{{margin:0;background:#fff}}svg{{display:block}}</style>{svg}")
     subprocess.run(
         [binary, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-         "--default-background-color=00000000", f"--window-size={w},{h}", f"--screenshot={out}", "file://" + page],
+         f"--window-size={w},{h}", f"--screenshot={out}", "file://" + page],
         check=True, capture_output=True, timeout=120,
     )
 
@@ -91,7 +92,7 @@ def with_imagemagick(src, out, w, h):
     binary = shutil.which("magick") or shutil.which("convert")
     if not binary:
         raise FileNotFoundError("imagemagick")
-    subprocess.run([binary, "-background", "none", src, "-resize", f"{w}x{h}!", out], check=True, capture_output=True)
+    subprocess.run([binary, "-background", "white", src, "-resize", f"{w}x{h}!", out], check=True, capture_output=True)
 
 
 BACKENDS = [
@@ -108,7 +109,6 @@ def main():
     parser.add_argument("svg", help="input SVG file")
     parser.add_argument("png", nargs="?", help="output PNG file (default: input name with .png)")
     parser.add_argument("--width", type=int, default=1600, help="output width in pixels (default 1600)")
-    parser.add_argument("--transparent", action="store_true", help="keep the background transparent (default: white)")
     parser.add_argument("--backend", choices=[name for name, _ in BACKENDS], help="force one renderer")
     args = parser.parse_args()
     if args.width < 1:
@@ -116,7 +116,7 @@ def main():
 
     out = os.path.abspath(args.png or os.path.splitext(args.svg)[0] + ".png")
     with open(args.svg, encoding="utf-8") as f:
-        svg, w, h = sized_svg(f.read(), args.width, args.transparent)
+        svg, w, h = sized_svg(f.read(), args.width)
 
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
