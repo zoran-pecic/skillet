@@ -1,6 +1,6 @@
 {
   "name": "drawings",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Professional 2D door and window drawings (SVG and PNG) for customer offers, in the Oknolab house style.",
   "author": { "name": "zoran-pecic" }
 }
