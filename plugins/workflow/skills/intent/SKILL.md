@@ -20,8 +20,8 @@ One idea per file — several ideas in one message become several files. Files n
 
 | Status | Meaning |
 |---|---|
-| `draft` | written, user hasn't accepted yet |
-| `accepted` | user said yes — waiting in the backlog |
+| `draft` | an idea written down; the user hasn't asked to build it yet |
+| `accepted` | the user asked for it to be built; waiting its turn |
 | `planned` | spec + plan written and linked |
 | `in-progress` | being built (only one or a few at a time) |
 | `done` | merged; PR link added |
@@ -58,7 +58,7 @@ Anything unresolved.
 Spec: – · Plan: – · PR: –
 ```
 
-3. Show it, apply corrections. When the user accepts, set `Status: accepted` and commit (`docs: intent <slug>`).
+3. Asked to build it: set `Status: accepted`, commit (`docs: intent <slug>`) and go on to planning without waiting for approval. Only an idea for later: leave it `draft` and say so in one line.
 
 ## Backlog and "what's next"
 
@@ -69,4 +69,4 @@ Spec: – · Plan: – · PR: –
 
 ## Requests that arrive mid-build
 
-Don't silently grow the running plan. Write each new ask as its own `draft` intent and say: "parked in docs/intent/<file>; it goes after the current one — or say 'add now' to change the running plan". Only change the running plan when the user says so, and update the plan file in the same commit.
+Don't silently grow the running plan. Write each new ask as its own `accepted` intent and say: "parked in docs/intent/<file>; it goes after the current one — or say 'add now' to change the running plan". Only change the running plan when the user says so, and update the plan file in the same commit.

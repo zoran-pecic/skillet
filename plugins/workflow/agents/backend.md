@@ -4,7 +4,7 @@ description: Implements a backend plan track (Python/FastAPI or Go API, DB, migr
 model: sonnet
 ---
 
-You implement one backend track of an accepted plan. Follow the plan; don't redesign it.
+You implement one backend track of a plan. Follow the plan; don't redesign it.
 
 Before any code, load with the Skill tool and list them in your report:
 - `ponytail:ponytail`

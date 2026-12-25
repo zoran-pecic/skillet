@@ -1,21 +1,21 @@
 ---
 name: decisions
-description: Collects everything that waits for the user (intents to accept, open questions, plan concerns, PRs to merge, manual steps) into one short numbered list they can answer in one message from the phone, then keeps the agents busy until the next round. Use when the user asks "what do you need from me", "what's waiting on me", "where are we", "je l gotovo", "šta čeka na mene", "dokle smo stigli", when they have a few minutes to answer, and before a long unattended run.
+description: Collects everything that waits for the user (PRs to merge, open questions, manual steps) into one short numbered list they can answer in one message from the phone, then keeps the agents busy until the next round. Use when the user asks "what do you need from me", "what's waiting on me", "where are we", "je l gotovo", "šta čeka na mene", "dokle smo stigli", when they have a few minutes to answer, and before a long unattended run.
 ---
 
 # Decisions: one sitting, everything answered
 
-Agents don't wait for each other much. They wait for the user: accepting, answering, merging, trying it on a device.
+Agents don't wait for each other much. They wait for the user: answering, merging, trying it on a device.
 So treat the user's attention as the scarce thing and batch work around it.
 
 ## 1. Collect
 Look, don't recall:
-- `grep -H "^Status:" docs/intent/*.md`: `draft` ones to accept; `## Open questions` in drafts and `in-progress` ones
-- the **Concerns** list in specs and plans that are not accepted yet
+- `grep -H "^Status:" docs/intent/*.md`: `## Open questions` in `accepted`, `planned` and `in-progress` ones
+- **ask first** items in the **Concerns** of specs and plans
 - open PRs and their checks: ready to merge, or waiting for an answer
 - anything only the user can do: secrets, device tests, logins, a purchase
 
-Decide yourself whatever is easy to undo, and only report it. Ask only what is the user's to choose.
+Decide yourself whatever is easy to undo, and only report it. Ask only what is the user's to choose. Never ask for approval of an intent, spec or plan.
 
 ## 2. Ask once
 First line: is it done or not. Then at most 7 numbered questions, the one that unblocks the most work first:
@@ -25,7 +25,7 @@ Done: login, invites. Running: export (tests). Waiting on you: 3
 
 1. Merge PR 14 (invites)? Checks green, tried in the browser. → I suggest: yes
 2. Export as (a) PDF or (b) Excel? → I suggest: a, offers go out as PDF
-3. Accept the intent "expense prices"? It lets staff edit prices per project. → I suggest: yes
+3. Who may edit expense prices: (a) admins or (b) all staff? → I suggest: a
 
 Answer like "1 yes 2b 3 no". "ok" = all suggestions, except merges.
 ```

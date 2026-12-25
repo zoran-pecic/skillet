@@ -22,7 +22,7 @@ No EnergySage plugins here; those come with the work machine setup.
 | `workflow@skillet` | this repo: flow, intents, agents, testing, fakes, guard hook |
 | `ponytail@ponytail` | smallest complete change; `ponytail-review`, `ponytail-debt`, `ponytail-audit` — **required** |
 | `superpowers@claude-plugins-official` | brainstorming → specs, writing-plans, TDD, worktrees, verification |
-| `mattpocock-skills@mattpocock` | **`/grill-me`** (sharpen an intent), **`/grill-with-docs`** (sharpen a spec, writes `GLOSSARY.md` + `docs/adr/`), `grilling`, `domain-modeling`, `tdd`, `pr` — **required** |
+| `mattpocock-skills@mattpocock` | **`/grill-me`** (sharpen an intent), **`/grill-with-docs`** (sharpen a spec, writes `GLOSSARY.md` + `docs/adr/`), `grilling`, `domain-modeling`, `tdd`, `pr` — **required** (agents use its skills; the two grills run only when I ask) |
 
 ## Git, PRs, review
 

@@ -6,8 +6,8 @@ The flow is strong on planning, but the user is the bottleneck: up to four appro
 The setup also only works on a computer where `install.sh` ran, while recent work happens in the cloud and on the phone.
 
 ## Proposed outcome
-- Questions and approvals come in one numbered list, answerable from the phone in one message.
-- Small features need two approvals (intent, merge) instead of four.
+- Questions come in one numbered list, answerable from the phone in one message.
+- One approval per feature, the merge, because the user works alone.
 - Every repo can prove a change works through its own `verify` skill; skillet has one itself.
 - Supplier offers are translated the same way every time, starting with a check of which files arrived.
 
@@ -18,7 +18,7 @@ The setup also only works on a computer where `install.sh` ran, while recent wor
 The user keeps the merge. No customer data in this public repo.
 
 ## Out of scope
-Dropping the gates for big features, automatic approval of PRs, Slack, `docs/PRODUCT.md` and `docs/DESIGN.md`.
+Automatic approval or merging of PRs, Slack, `docs/PRODUCT.md` and `docs/DESIGN.md`.
 
 ## Open questions
 None.

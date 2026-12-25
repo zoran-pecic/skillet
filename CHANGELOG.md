@@ -6,7 +6,8 @@ Patch = wording/fixes, minor = new skill/agent/hook or changed behaviour, major 
 ## 0.7.0 — 2026-12-25
 Adapted from Boris Cherny's December 2026 tips.
 - New `decisions` skill: everything waiting on the user in one numbered list, answered in one message.
-- `flow`: a "small feature" size with two gates instead of four; agents get goal, check and limits; Claude stays on the PR until it's green.
+- `flow`: one approval, the merge. Intents, specs and plans are still written but no longer wait for an OK; the PR lists what was decided without the user. Grilling only on request.
+- `flow`: small features skip the spec and plan; agents get goal, check and limits; Claude stays on the PR until it's green.
 - Verifier follows the repo's own `verify` skill; reviewer and planner read `docs/SECURITY.md`.
 - Templates: `verify-SKILL.md`, `SECURITY.md`, `routines.md`.
 - New plugin `offers` 0.1.0 with `offer-translation`.

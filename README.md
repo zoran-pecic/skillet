@@ -60,25 +60,25 @@ Run `./install.sh` again to switch back to GitHub.
 
 ```
 idea ─▶ intent ─▶ spec ─▶ plan ─▶ build ─▶ verify ─▶ review ─▶ PR ─▶ deploy ─▶ maintain ─┐
-         ▲ gate    ▲ gate  ▲ gate  (auto, ≤3 worktrees)            ▲ I merge             │
+         (all automatic, ≤3 worktrees)                             ▲ I merge             │
          └──────────────────────── a failure becomes a new intent ◀─────────────────────┘
 ```
 
-Every stage commits one file the next stage reads. I decide at the gates; Claude does the rest.
+Every stage commits one file the next stage reads. I approve once, at the merge; Claude does the rest.
 
 | Stage | File | Who |
 |---|---|---|
-| Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | `intent` skill, then **`/grill-me`** |
-| Spec + plan | specs, plans, **`GLOSSARY.md`, `docs/adr/`** | **`/grill-with-docs`** with you, then `planner` agent (Opus; Fable for hard design) |
+| Intent | `docs/intent/<date>-<slug>.md` (one per idea, `Status:` line) | `intent` skill |
+| Spec + plan | specs, plans, **`GLOSSARY.md`, `docs/adr/`** | `planner` agent (Opus; Fable for hard design) |
 | Build | branch / worktree | `backend`, `frontend` agents (Sonnet) |
 | Verify | gate output | `verifier` agent (Sonnet) |
 | Review | findings fixed | `reviewer` agent (Opus, fresh context): bugs, security, plan, tests, **ponytail**, **docs** |
 | PR | PR with deployer checklist | `/commit-push-pr` |
 
-**Required throughout:** ponytail in every stage; grilling before anything gets built; docs (glossary, ADRs, intents) committed in the repo with the change. `install.sh` ends by checking that these skills are installed.
+**Required throughout:** ponytail in every stage; docs (glossary, ADRs, intents) committed in the repo with the change. `install.sh` ends by checking that these skills are installed.
 
-Small work skips stages. A typo goes straight to build and PR. A bug starts with a failing test. A small feature needs
-only two approvals: the intent and the merge.
+Small work skips stages. A typo goes straight to build and PR. A bug starts with a failing test. A small feature
+skips the spec and plan. Whatever the size, the only approval is the merge; the PR lists what was decided without me.
 
 ## How to use it day to day
 
@@ -86,14 +86,14 @@ Always start Claude **inside the repo** (`cd okno-lab && claude`), so the repo's
 
 | You say | What happens |
 |---|---|
-| "I want X, and also Y" | Two draft intents in `docs/intent/`; you accept them |
+| "I want X, and also Y" | Two intents in `docs/intent/`, built one after the other up to a PR |
 | "show the backlog" | Table of intents with status and priority |
 | "what do you need from me?" / "je l gotovo?" | One numbered list of everything waiting on you, with suggestions; answer "1 yes 2b" |
-| `/grill-me` | Numbered questions with recommended answers, round by round, until the intent has no open questions |
+| `/grill-me` | Optional, when you want to think an idea through: numbered questions with recommended answers |
 | `/grill-with-docs` | The same grilling for the spec; writes `GLOSSARY.md` terms and `docs/adr/` decisions as they settle |
 | "implement the next intent" | planner → backend/frontend → verifier → reviewer → PR |
 | "plan this with fable" | The planner runs on Fable 5.2 for a hard design |
-| "add Z" while a build is running | Z is parked as a new draft intent, not added to the running plan |
+| "add Z" while a build is running | Z becomes its own intent and is built next, not added to the running plan |
 | "add now" | Z is added to the running plan and the plan file is updated |
 
 ## What's inside
@@ -134,7 +134,7 @@ skillet/
 cd <repo>
 cp ~/Private/skillet/templates/CLAUDE.md CLAUDE.md          # fill it in, keep it short
 cp ~/Private/skillet/templates/REVIEW.md REVIEW.md
-mkdir -p .claude/skills/verify docs/intent docs/adr          # GLOSSARY.md gets created by /grill-with-docs
+mkdir -p .claude/skills/verify docs/intent docs/adr          # GLOSSARY.md gets created with the first term
 cp ~/Private/skillet/templates/project-settings.json .claude/settings.json   # trim to what this repo needs
 cp ~/Private/skillet/templates/verify-SKILL.md .claude/skills/verify/SKILL.md      # how to run and check this app
 cp ~/Private/skillet/templates/SECURITY.md docs/SECURITY.md                        # what we protect, from whom
