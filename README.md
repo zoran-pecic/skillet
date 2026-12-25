@@ -205,16 +205,11 @@ Not adopted (enterprise only): managed settings, eval suites in CI, OpenTelemetr
 `install.sh` sets up **one computer**. Cloud sessions and project threads don't see it: no `~/.claude`, none of the
 plugins installed there. To have the flow there too:
 
-1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins) in a browser and turn on `workflow` (and `offers`) from the `skillet`
+1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins) in a browser and turn on `workflow` from the `skillet`
    marketplace. New cloud threads load them.
 2. Commit what a repo needs to the repo itself: `CLAUDE.md` and `.claude/skills/verify/` load in every thread.
 3. Don't count on the guard hook in the cloud. Project threads skip hooks from a repo's `.claude/settings.json`, and the
    plugin's hook hasn't been tested there. Protect `main` on GitHub instead.
-
-## Supplier offers
-
-The `offers` plugin has one skill, `offer-translation`: send the German PDFs and ask for a translation. It lists the
-files first (count, duplicates, gaps), then returns one Serbian PDF per offer: summary, what to check, full translation.
 
 ## Door and window drawings on claude.ai
 

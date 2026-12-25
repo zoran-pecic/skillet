@@ -1,6 +1,0 @@
-{
-  "name": "offers",
-  "version": "0.1.0",
-  "description": "Translates and summarises supplier offers for windows and doors (German to Serbian) into PDFs. Also works on claude.ai.",
-  "author": { "name": "zoran-pecic" }
-}

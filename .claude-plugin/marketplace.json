@@ -17,12 +17,6 @@
       "source": "./plugins/drawings",
       "description": "Door and window drawings (SVG and PNG) for offers. Also works as an uploaded skill on claude.ai.",
       "category": "design"
-    },
-    {
-      "name": "offers",
-      "source": "./plugins/offers",
-      "description": "Translate and summarise supplier offers for windows and doors, German to Serbian, as PDFs. Also works on claude.ai.",
-      "category": "productivity"
     }
   ]
 }

@@ -29,7 +29,7 @@ for d in plugins/*/; do
 done
 
 echo "== skills and agents that are referred to exist"
-for ref in $(grep -rhoE '\b(workflow|drawings|offers):[a-z][a-z-]+' plugins templates README.md CLAUDE.md | sort -u); do
+for ref in $(grep -rhoE '\b(workflow|drawings):[a-z][a-z-]+' plugins templates README.md CLAUDE.md | sort -u); do
   p="${ref%%:*}"; n="${ref#*:}"
   if [[ -f "plugins/$p/skills/$n/SKILL.md" || -f "plugins/$p/agents/$n.md" ]]; then ok "$ref"; else fail "$ref does not exist"; fi
 done

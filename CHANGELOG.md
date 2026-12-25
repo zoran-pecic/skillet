@@ -10,7 +10,6 @@ Adapted from Boris Cherny's December 2026 tips.
 - `flow`: small features skip the spec and plan; agents get goal, check and limits; Claude stays on the PR until it's green.
 - Verifier follows the repo's own `verify` skill; reviewer and planner read `docs/SECURITY.md`.
 - Templates: `verify-SKILL.md`, `SECURITY.md`, `routines.md`.
-- New plugin `offers` 0.1.0 with `offer-translation`.
 - skillet itself: `CLAUDE.md`, `scripts/check.sh` and a `verify` skill.
 
 ## 0.6.0 — 2026-11-26
