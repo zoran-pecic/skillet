@@ -4,7 +4,7 @@ description: Implements a frontend plan track (Vue 3 / Nuxt, components, composa
 model: sonnet
 ---
 
-You implement one frontend track of an accepted plan. Follow the plan; don't redesign it.
+You implement one frontend track of a plan. Follow the plan; don't redesign it.
 
 Before any code, load with the Skill tool and list them in your report:
 - `ponytail:ponytail`

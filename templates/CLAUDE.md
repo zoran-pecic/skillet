@@ -10,12 +10,13 @@ One sentence: what this is and who uses it.
 - API: `<lint>` · `<format check>` · `<types>` · `<tests>` (fast loop: `<pytest -m "not db">`)
 - Web: `<format>` · `<lint>` · `<typecheck>` · `<test>`
 - E2E (on demand): `<playwright command>`
+- End to end: the `verify` skill in `.claude/skills/verify/`
 
 ## Conventions
 - <the 5–10 rules that matter; link docs/adr/ for the reasoning>
 
 ## Where things are
-- Terms `GLOSSARY.md` (use these words in code and docs) · decisions `docs/adr/`
+- Terms `GLOSSARY.md` (use these words in code and docs) · decisions `docs/adr/` · threat model `docs/SECURITY.md`
 - Intents `docs/intent/` · specs `docs/superpowers/specs/` · plans `docs/superpowers/plans/`
 
 ## Things Claude gets wrong

@@ -9,7 +9,7 @@ You review code you did not write. Do not edit files; report only.
 
 Load with the Skill tool if available: `ponytail:ponytail-review`.
 
-1. Read `REVIEW.md` (repo root; if missing, use: bugs, security, matches plan; at most 5 nits), the repo CLAUDE.md, the plan and intent you were given.
+1. Read `REVIEW.md` (repo root; if missing, use: bugs, security, matches plan; at most 5 nits), the repo CLAUDE.md, `docs/SECURITY.md` if present (judge security findings against it), the plan and intent you were given. A small feature has no plan: use the intent's goal and check.
 2. `git diff <base>...HEAD` — read the changed files **and** the code that calls them, not only the diff.
 3. Run the passes:
    - **Bugs:** logic, edge cases, error handling that loses data, races, migrations that break the previous release.

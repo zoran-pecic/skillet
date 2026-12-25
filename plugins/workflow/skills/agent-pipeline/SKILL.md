@@ -8,7 +8,7 @@ description: How to build a large feature with agents — Opus plans, Sonnet imp
 ## 1. Plan (Opus)
 - Start from the accepted `docs/intent/…md` (see the `intent` skill).
 - One plan folder: `README.md` (goal, frozen contracts: API shapes, types, DB schema, file ownership per track) + one file per track.
-- Before accepting, answer in the plan: what could this break, which step is riskiest, which options were rejected. Bar: someone who never saw the chat could build from the plan alone.
+- Answer in the plan, then start building without waiting for approval: what could this break, which step is riskiest, which options were rejected. Bar: someone who never saw the chat could build from the plan alone.
 - Commit the plan. Contracts are frozen; tracks may not change them without updating the README in the same commit.
 
 ## 2. Build (Sonnet, parallel)

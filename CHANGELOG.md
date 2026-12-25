@@ -3,6 +3,15 @@
 Versions follow `plugins/workflow/.claude-plugin/plugin.json` and git tags (`v0.3.0`).
 Patch = wording/fixes, minor = new skill/agent/hook or changed behaviour, major = breaking change to the flow or file layout.
 
+## 0.7.0 — 2026-12-25
+Adapted from Boris Cherny's December 2026 tips.
+- New `decisions` skill: everything waiting on the user in one numbered list, answered in one message.
+- `flow`: one approval, the merge. Intents, specs and plans are still written but no longer wait for an OK; the PR lists what was decided without the user. Grilling only on request.
+- `flow`: small features skip the spec and plan; agents get goal, check and limits; Claude stays on the PR until it's green.
+- Verifier follows the repo's own `verify` skill; reviewer and planner read `docs/SECURITY.md`.
+- Templates: `verify-SKILL.md`, `SECURITY.md`, `routines.md`.
+- skillet itself: `CLAUDE.md`, `scripts/check.sh` and a `verify` skill.
+
 ## 0.6.0 — 2026-11-26
 - Testing strategy: outside-in to decide what to test, bottom-heavy to write it (each case once, lowest layer that catches it).
 - Plans carry a Test map (behaviour | layer | test); builders work outside-in from it; reviewer checks it for under- and over-testing.
