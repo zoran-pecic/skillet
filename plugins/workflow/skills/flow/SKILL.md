@@ -13,7 +13,7 @@ Every stage ends by committing one artifact; the next stage starts by reading it
 | 2 | Spec | `docs/superpowers/specs/<date>-<slug>-design.md` + **`GLOSSARY.md`, `docs/adr/`** | accept spec | **`/grill-with-docs`** in the main session, then `workflow:planner` |
 | 3 | Plan | `docs/superpowers/plans/<date>-<slug>.md` | accept plan | `workflow:planner`; big work → `workflow:agent-pipeline` |
 | 4 | Build | code + tests on a branch/worktree | — (auto mode) | agents `workflow:backend` / `workflow:frontend`; `workflow:fakes-and-fast-tests`, `workflow:testing` |
-| 5 | Verify | gate output pasted in chat | — | repo's local gate (CLAUDE.md "Verify"), then `workflow:verifier` |
+| 5 | Verify | gate output pasted in chat | — | repo's local gate (CLAUDE.md "Verify") and its `verify` skill, then `workflow:verifier` |
 | 6 | Review | review findings fixed | — | `workflow:reviewer`: bugs, security, plan, tests, **ponytail**, **docs** (uses `REVIEW.md`) |
 | 7 | PR | PR with deployer checklist | **merge** | `commit-commands:commit-push-pr` |
 | 8 | Deploy | GitHub Actions run | user merges | repo's deploy workflow; agent never pushes to main |
@@ -32,7 +32,14 @@ Small tasks in the main session don't need agents — just use the session model
 ## Sizing — skip stages for small work
 - **Tiny** (typo, one-line fix, config): build → verify → PR. No intent.
 - **Bug:** write a failing test first, confirm it fails for the right reason, commit it, then fix without editing the test.
+- **Small feature** (one app, no migration, no change to auth, money or a public API, and you can say how to check it): intent with a goal and a check → `/grill-me` once → build → verify → review → PR. No spec or plan file; two gates, intent and merge. It turns out bigger: stop and go to Feature.
 - **Feature:** all stages. More than ~3 independent parts → `workflow:agent-pipeline`.
+
+## The user is the bottleneck: batch around them
+- Gates and questions go through `workflow:decisions`: one numbered list with suggestions, answered in one message. Never one question at a time while other work could continue.
+- Before a long or cloud run, ask everything it could stop on. Then run to the PR without the user.
+- Give agents the **goal, the check and the limits**, not a list of steps ("export works for 5,000 rows in under 2 s, checked with the seed data; don't touch auth"). With a number to hit, keep going until it's hit.
+- After opening the PR, stay on it: fix failing checks and answer review comments until it's green. Merging stays with the user.
 
 ## Grilling and docs (required for features)
 - **Intent:** after writing it, run `/grill-me` (mattpocock `grilling`): numbered questions with recommended answers, round by round, until nothing is left assumed. Fold the answers into the intent before accepting it.

@@ -81,7 +81,7 @@ done
 # Final check: the skills the flow can't work without must be installed.
 if ! $music; then
   required=(
-    "workflow@skillet:flow intent testing fakes-and-fast-tests agent-pipeline"
+    "workflow@skillet:flow intent decisions testing fakes-and-fast-tests agent-pipeline"
     "ponytail@ponytail:ponytail ponytail-review ponytail-debt"
     "mattpocock-skills@mattpocock:grill-me grill-with-docs grilling domain-modeling tdd"
     "superpowers@claude-plugins-official:brainstorming writing-plans"
